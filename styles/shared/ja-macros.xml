@@ -1,0 +1,102 @@
+  <!-- 複数のスタイルに共通する和文のマクロ。各スタイルの build.mjs が、必要なものだけを名前で選んで読み込む -->
+
+  <macro name="ja-title">
+    <choose>
+      <if match="any" type="chapter paper-conference article-journal article-magazine article-newspaper article webpage post post-weblog entry entry-dictionary entry-encyclopedia manuscript speech">
+        <text prefix="「" suffix="」" variable="title"/>
+      </if>
+      <else><text prefix="『" suffix="』" variable="title"/></else>
+    </choose>
+  </macro>
+  <!-- 編者の役割。「その他（Extra）」欄に「editor-role: 編著」のように書くと、「編」の代わりに出力する -->
+  <macro name="ja-editor-role">
+    <choose>
+      <if variable="editor-role"><text prefix="：" variable="editor-role"/></if>
+      <else><text value="：編"/></else>
+    </choose>
+  </macro>
+  <macro name="ja-editor">
+    <group>
+      <names variable="editor"><name delimiter="、" delimiter-precedes-last="always" initialize="false"/></names>
+      <choose>
+        <if variable="editor"><text macro="ja-editor-role"/></if>
+      </choose>
+    </group>
+  </macro>
+  <!-- カナの著者（言語欄が jpn）は、「その他（Extra）」欄の「name-kana: アルバ，マリア」をそのまま出力する。
+       引用エンジンが、カナの姓と名を区切りなしでつなぐため。従来の、名の欄に「，マリア」と入れる方法（言語欄は ja）も使える -->
+  <macro name="ja-author">
+    <choose>
+      <if locale="jpn" match="all" variable="name-kana author"><text variable="name-kana"/></if>
+      <else-if locale="jpn" match="all" variable="name-kana editor">
+        <group><text variable="name-kana"/><text macro="ja-editor-role"/></group>
+      </else-if>
+      <else>
+        <names variable="author">
+          <name delimiter="、" delimiter-precedes-last="always" initialize="false"/>
+          <substitute>
+            <text macro="ja-editor"/>
+            <text macro="ja-title"/>
+          </substitute>
+        </names>
+      </else>
+    </choose>
+  </macro>
+  <macro name="ja-edition">
+    <choose>
+      <if is-numeric="edition"><text prefix="（第" suffix="版）" variable="edition"/></if>
+      <else><text prefix="（" suffix="）" variable="edition"/></else>
+    </choose>
+  </macro>
+  <!-- 出版社と叢書（文庫・新書など）。「架空書店《架空文庫5》」。出版社が空なら「架空文庫5」だけを出力 -->
+  <macro name="ja-series">
+    <group>
+      <text variable="collection-title"/>
+      <text variable="collection-number"/>
+    </group>
+  </macro>
+  <macro name="ja-publisher">
+    <choose>
+      <if match="any" type="article-journal article-magazine article-newspaper"><text variable="publisher"/></if>
+      <else-if match="all" variable="publisher collection-title">
+        <group>
+          <text variable="publisher"/>
+          <text macro="ja-series" prefix="《" suffix="》"/>
+        </group>
+      </else-if>
+      <else-if variable="collection-title"><text macro="ja-series"/></else-if>
+      <else><text variable="publisher"/></else>
+    </choose>
+  </macro>
+  <!-- 引用箇所。ページは番号だけ、章や節は「第3章」。数字でない入力（「序章」「第3章第5節」など）はそのまま出力 -->
+  <macro name="ja-locator">
+    <choose>
+      <if match="any" locator="page">
+        <text variable="locator"/>
+      </if>
+      <else-if is-numeric="locator">
+        <choose>
+          <if locator="chapter"><text prefix="第" suffix="章" variable="locator"/></if>
+          <else-if locator="section"><text prefix="第" suffix="節" variable="locator"/></else-if>
+          <else-if locator="part"><text prefix="第" suffix="部" variable="locator"/></else-if>
+          <else-if locator="volume"><text prefix="第" suffix="巻" variable="locator"/></else-if>
+          <else-if locator="issue"><text prefix="第" suffix="号" variable="locator"/></else-if>
+          <else-if locator="paragraph"><text prefix="第" suffix="段落" variable="locator"/></else-if>
+          <else-if locator="line"><text prefix="第" suffix="行" variable="locator"/></else-if>
+          <else-if locator="figure"><text prefix="図" variable="locator"/></else-if>
+          <else-if locator="table"><text prefix="表" variable="locator"/></else-if>
+          <else-if locator="note"><text prefix="注" variable="locator"/></else-if>
+          <else><text macro="label-locator"/></else>
+        </choose>
+      </else-if>
+      <else><text variable="locator"/></else>
+    </choose>
+  </macro>
+  <!-- 並べ替え：「その他」欄に読み（name-kana、または従来の Annote）があれば読み、なければ著者名 -->
+  <macro name="ja-sort">
+    <choose>
+      <if variable="name-kana"><text variable="name-kana"/></if>
+      <else-if variable="annote"><text variable="annote"/></else-if>
+      <else><text macro="author-sort"/></else>
+    </choose>
+  </macro>

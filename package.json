@@ -1,0 +1,18 @@
+{
+  "name": "csl-ja-mixed",
+  "private": true,
+  "description": "和文文献と欧文文献が混在する文献目録のための、Zotero用CSLスタイル集",
+  "license": "CC-BY-SA-3.0",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test test/*.test.mjs",
+    "fetch:zotero": "node scripts/fetch-zotero-engine.mjs"
+  },
+  "devDependencies": {
+    "citeproc": "^2.5.0"
+  }
+}

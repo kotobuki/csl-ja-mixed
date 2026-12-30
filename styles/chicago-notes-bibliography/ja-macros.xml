@@ -1,0 +1,331 @@
+  <!-- ==================== 和文書式（追加部分） ==================== -->
+  <!-- 注の著者名。「その他（Extra）」欄に「name-full: ドン・アイディ」があれば、それをそのまま出力する（カナの著者を名姓の順で示すため）。
+       著者が3人以上のときは、「ほか」まで name-full に書く -->
+  <macro name="ja-author-note">
+    <choose>
+      <if match="all" variable="name-full author"><text variable="name-full"/></if>
+      <else-if match="all" variable="name-full editor">
+        <group><text variable="name-full"/><text macro="ja-editor-role"/></group>
+      </else-if>
+      <else><text macro="ja-author"/></else>
+    </choose>
+  </macro>
+  <!-- 訳者の役割は、公式の trans. と Translated by の使い分けにならい、注では「訳」、目録では「翻訳」とする。
+       監訳者は、翻訳者の先頭に置き、名に「一郎：監訳」と入力する。監訳者だけの本では Editorial Director を使う -->
+  <macro name="ja-translators-note">
+    <group delimiter="、">
+      <names suffix="：監訳" variable="editorial-director"><name delimiter="、" delimiter-precedes-last="always" initialize="false"/></names>
+      <names suffix="：訳" variable="translator"><name delimiter="、" delimiter-precedes-last="always" initialize="false"/></names>
+    </group>
+  </macro>
+  <macro name="ja-translators-bib">
+    <group delimiter="、">
+      <names suffix="：監訳" variable="editorial-director"><name delimiter="、" delimiter-precedes-last="always" initialize="false"/></names>
+      <names suffix="：翻訳" variable="translator"><name delimiter="、" delimiter-precedes-last="always" initialize="false"/></names>
+    </group>
+  </macro>
+  <!-- 版。「第2版」。数字でなければ入力のまま -->
+  <macro name="ja-edition-plain">
+    <choose>
+      <if is-numeric="edition"><text prefix="第" suffix="版" variable="edition"/></if>
+      <else><text variable="edition"/></else>
+    </choose>
+  </macro>
+  <!-- 掲載誌・収録書。数字なら「第12巻第3号」、数字でなければ入力のまま（合併号は 3-4 と入力） -->
+  <macro name="ja-container">
+    <group>
+      <text prefix="『" suffix="』" variable="container-title"/>
+      <choose>
+        <if match="any" type="article-journal article-magazine">
+          <choose>
+            <if is-numeric="volume"><text prefix="第" suffix="巻" variable="volume"/></if>
+            <else><text variable="volume"/></else>
+          </choose>
+          <choose>
+            <if is-numeric="issue"><text prefix="第" suffix="号" variable="issue"/></if>
+            <else><text variable="issue"/></else>
+          </choose>
+        </if>
+      </choose>
+    </group>
+  </macro>
+  <macro name="ja-year">
+    <choose>
+      <if variable="issued"><date variable="issued"><date-part name="year"/></date></if>
+      <else-if variable="status"><text variable="status"/></else-if>
+      <else><text value="刊行年不明"/></else>
+    </choose>
+  </macro>
+  <!-- 年月日。入力されている部分だけを「2023年5月1日」のように出す -->
+  <macro name="ja-full-date">
+    <date variable="issued"><date-part name="year" suffix="年"/><date-part form="numeric" name="month" suffix="月"/><date-part name="day" suffix="日"/></date>
+  </macro>
+  <macro name="ja-accessed">
+    <date suffix="閲覧" variable="accessed"><date-part name="year" suffix="年"/><date-part form="numeric" name="month" suffix="月"/><date-part name="day" suffix="日"/></date>
+  </macro>
+  <macro name="ja-genre">
+    <choose>
+      <if type="thesis"><text variable="genre"/></if>
+    </choose>
+  </macro>
+  <!-- 注のページ。引用ページがあれば、論文全体のページ範囲と置き換える。章や図などの指定は、ページ範囲の後に加える -->
+  <macro name="ja-page-note">
+    <choose>
+      <if locator="page" match="all" variable="locator"><text prefix="：" variable="locator"/></if>
+      <else>
+        <group>
+          <text prefix="：" variable="page"/>
+          <text macro="ja-locator" prefix="、"/>
+        </group>
+      </else>
+    </choose>
+  </macro>
+  <!-- 原著の書誌。「その他（Extra）」欄に Original Title があるときだけ出力する。注はコンマで、目録はピリオドで区切る -->
+  <macro name="ja-original-journal">
+    <group delimiter=": ">
+      <group delimiter=" ">
+        <group delimiter=", ">
+          <group delimiter=" ">
+            <text font-style="italic" variable="original-container-title"/>
+            <text variable="original-volume"/>
+          </group>
+          <text prefix="no. " variable="original-issue"/>
+        </group>
+        <date prefix="(" suffix=")" variable="original-date"><date-part name="year"/></date>
+      </group>
+      <text variable="original-page"/>
+    </group>
+  </macro>
+  <macro name="ja-original-imprint">
+    <group delimiter=", ">
+      <text variable="original-publisher"/>
+      <date variable="original-date"><date-part name="year"/></date>
+    </group>
+  </macro>
+  <macro name="ja-original-note">
+    <choose>
+      <if variable="original-title">
+        <group delimiter=", " prefix="［" suffix="］">
+          <names variable="original-author"><name and="text" initialize="false"/></names>
+          <choose>
+            <if match="any" type="article-journal article-magazine">
+              <choose>
+                <if match="any" variable="original-container-title original-date original-doi">
+                  <group delimiter=" ">
+                    <text prefix="“" suffix=",”" variable="original-title"/>
+                    <group delimiter=", ">
+                      <text macro="ja-original-journal"/>
+                      <text prefix="https://doi.org/" variable="original-doi"/>
+                    </group>
+                  </group>
+                </if>
+                <else><text prefix="“" suffix="”" variable="original-title"/></else>
+              </choose>
+            </if>
+            <else-if match="any" type="chapter paper-conference">
+              <choose>
+                <if match="any" variable="original-container-title original-publisher original-date">
+                  <group delimiter=" ">
+                    <text prefix="“" suffix=",”" variable="original-title"/>
+                    <text font-style="italic" prefix="in " variable="original-container-title"/>
+                    <text macro="ja-original-imprint" prefix="(" suffix=")"/>
+                  </group>
+                </if>
+                <else><text prefix="“" suffix="”" variable="original-title"/></else>
+              </choose>
+            </else-if>
+            <else>
+              <group delimiter=" ">
+                <text font-style="italic" variable="original-title"/>
+                <text macro="ja-original-imprint" prefix="(" suffix=")"/>
+              </group>
+            </else>
+          </choose>
+        </group>
+      </if>
+    </choose>
+  </macro>
+  <macro name="ja-original-bib">
+    <choose>
+      <if variable="original-title">
+        <group delimiter=". " prefix="［" suffix="］">
+          <names variable="original-author"><name and="text" delimiter-precedes-last="after-inverted-name" initialize="false" name-as-sort-order="first" sort-separator=", "/></names>
+          <choose>
+            <if match="any" type="article-journal article-magazine">
+              <group delimiter=" ">
+                <text prefix="“" suffix=".”" variable="original-title"/>
+                <text macro="ja-original-journal" suffix="."/>
+                <text prefix="https://doi.org/" suffix="." variable="original-doi"/>
+              </group>
+            </if>
+            <else-if match="any" type="chapter paper-conference">
+              <group delimiter=" ">
+                <text prefix="“" suffix=".”" variable="original-title"/>
+                <group delimiter=". " suffix=".">
+                  <text font-style="italic" prefix="In " variable="original-container-title"/>
+                  <text macro="ja-original-imprint"/>
+                </group>
+              </group>
+            </else-if>
+            <else>
+              <group delimiter=". " suffix=".">
+                <text font-style="italic" variable="original-title"/>
+                <text macro="ja-original-imprint"/>
+              </group>
+            </else>
+          </choose>
+        </group>
+      </if>
+    </choose>
+  </macro>
+  <!-- 1回目の注。末尾の句点は layout の suffix で付ける（1つの注に複数の文献を並べたとき、最後だけに付くように） -->
+  <macro name="ja-note">
+    <group>
+      <text macro="ja-author-note"/>
+      <choose>
+        <if match="any" variable="author editor"><text macro="ja-title"/></if>
+      </choose>
+      <choose>
+        <if match="any" type="article-journal article-magazine">
+          <text macro="ja-translators-note"/>
+          <text macro="ja-container"/>
+          <choose>
+            <if type="article-magazine"><text macro="ja-full-date" prefix="（" suffix="）"/></if>
+            <else><text macro="ja-year" prefix="（" suffix="）"/></else>
+          </choose>
+          <text macro="ja-page-note"/>
+        </if>
+        <else-if type="article-newspaper">
+          <text macro="ja-translators-note"/>
+          <group delimiter="、">
+            <text macro="ja-container"/>
+            <text macro="ja-full-date"/>
+            <text suffix="頁" variable="page"/>
+            <text macro="ja-locator"/>
+          </group>
+        </else-if>
+        <else-if match="any" type="webpage post post-weblog">
+          <text macro="ja-translators-note"/>
+          <group delimiter="、">
+            <text macro="ja-container"/>
+            <text variable="publisher"/>
+            <text macro="ja-full-date"/>
+            <text macro="ja-accessed"/>
+            <text macro="ja-locator"/>
+            <text variable="URL"/>
+          </group>
+        </else-if>
+        <else>
+          <choose>
+            <if variable="container-title">
+              <text macro="ja-translators-note"/>
+              <text macro="ja-container"/>
+              <group delimiter="、">
+                <text macro="ja-edition-plain"/>
+                <choose>
+                  <if variable="author"><text macro="ja-editor"/></if>
+                </choose>
+              </group>
+            </if>
+            <else>
+              <group delimiter="、">
+                <text macro="ja-edition-plain"/>
+                <choose>
+                  <if variable="author"><text macro="ja-editor"/></if>
+                </choose>
+                <text macro="ja-translators-note"/>
+              </group>
+            </else>
+          </choose>
+          <group delimiter="、" prefix="（" suffix="）">
+            <text macro="ja-genre"/>
+            <text macro="ja-publisher"/>
+            <text macro="ja-year"/>
+          </group>
+          <text macro="ja-locator" prefix="、"/>
+        </else>
+      </choose>
+      <text macro="ja-original-note"/>
+    </group>
+  </macro>
+  <!-- 2回目以降の注：姓、題名（あれば短縮題名）、引用箇所 -->
+  <macro name="ja-note-short">
+    <group delimiter="、">
+      <group>
+        <names variable="author">
+          <name delimiter="、" delimiter-precedes-last="always" form="short" initialize="false"/>
+          <substitute><names variable="editor"/></substitute>
+        </names>
+        <choose>
+          <if match="any" type="chapter paper-conference article-journal article-magazine article-newspaper article webpage post post-weblog entry entry-dictionary entry-encyclopedia manuscript speech">
+            <text form="short" prefix="「" suffix="」" variable="title"/>
+          </if>
+          <else><text form="short" prefix="『" suffix="』" variable="title"/></else>
+        </choose>
+      </group>
+      <text macro="ja-locator"/>
+    </group>
+  </macro>
+  <macro name="ja-bib">
+    <group>
+      <text macro="ja-author"/>
+      <choose>
+        <if match="any" variable="author editor"><text macro="ja-title"/></if>
+      </choose>
+      <choose>
+        <if match="any" type="article-journal article-magazine">
+          <text macro="ja-translators-bib"/>
+          <text macro="ja-container"/>
+          <choose>
+            <if type="article-magazine"><text macro="ja-full-date" prefix="（" suffix="）"/></if>
+            <else><text macro="ja-year" prefix="（" suffix="）"/></else>
+          </choose>
+          <text prefix="：" variable="page"/>
+        </if>
+        <else-if type="article-newspaper">
+          <text macro="ja-translators-bib"/>
+          <group delimiter="、">
+            <text macro="ja-container"/>
+            <text macro="ja-full-date"/>
+            <text suffix="頁" variable="page"/>
+          </group>
+        </else-if>
+        <else-if match="any" type="webpage post post-weblog">
+          <text macro="ja-translators-bib"/>
+          <group delimiter="、">
+            <text macro="ja-container"/>
+            <text variable="publisher"/>
+            <text macro="ja-full-date"/>
+            <text macro="ja-accessed"/>
+          </group>
+        </else-if>
+        <else>
+          <choose>
+            <if variable="container-title">
+              <text macro="ja-translators-bib"/>
+              <text macro="ja-container"/>
+            </if>
+          </choose>
+          <group delimiter="、">
+            <text macro="ja-edition-plain"/>
+            <choose>
+              <if variable="author"><text macro="ja-editor"/></if>
+            </choose>
+            <choose>
+              <if match="none" variable="container-title"><text macro="ja-translators-bib"/></if>
+            </choose>
+            <text macro="ja-genre"/>
+            <text macro="ja-publisher"/>
+            <text macro="ja-year"/>
+          </group>
+        </else>
+      </choose>
+      <text value="。"/>
+      <choose>
+        <if variable="DOI"><text prefix="https://doi.org/" variable="DOI"/></if>
+        <else><text variable="URL"/></else>
+      </choose>
+      <text macro="ja-original-bib"/>
+    </group>
+  </macro>
+  <!-- ==================== 追加部分ここまで ==================== -->

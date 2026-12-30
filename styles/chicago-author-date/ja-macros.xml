@@ -1,0 +1,147 @@
+  <!-- ==================== 和文書式（追加部分） ==================== -->
+  <!-- 目録用：（原著年）出版年。公式スタイルの (2020) 2021 に対応。原著年は「Original Date」 -->
+  <macro name="ja-year-bib">
+    <group>
+      <date prefix="（" suffix="）" variable="original-date"><date-part name="year"/></date>
+      <choose>
+        <if variable="issued"><date variable="issued"><date-part name="year"/></date></if>
+        <else-if variable="status"><text variable="status"/></else-if>
+        <else><text value="刊行年不明"/></else>
+      </choose>
+      <text variable="year-suffix"/>
+    </group>
+  </macro>
+  <!-- 本文中の引用用：［原著年］出版年。公式スタイルの [2020] 2021 に対応。原著年は「Original Date」 -->
+  <macro name="ja-year-cite">
+    <group>
+      <date prefix="［" suffix="］" variable="original-date"><date-part name="year"/></date>
+      <choose>
+        <if variable="issued"><date variable="issued"><date-part name="year"/></date></if>
+        <else-if variable="status"><text variable="status"/></else-if>
+        <else><text value="刊行年不明"/></else>
+      </choose>
+      <text variable="year-suffix"/>
+    </group>
+  </macro>
+  <macro name="ja-container">
+    <group>
+      <text prefix="『" suffix="』" variable="container-title"/>
+      <choose>
+        <if match="any" type="article-journal article-magazine">
+          <!-- 数字なら「第12巻第3号」、数字でなければ入力のまま（合併号は 3-4 と入力） -->
+          <choose>
+            <if is-numeric="volume"><text prefix="第" suffix="巻" variable="volume"/></if>
+            <else><text variable="volume"/></else>
+          </choose>
+          <choose>
+            <if is-numeric="issue"><text prefix="第" suffix="号" variable="issue"/></if>
+            <else><text variable="issue"/></else>
+          </choose>
+        </if>
+      </choose>
+    </group>
+  </macro>
+  <macro name="ja-contributors">
+    <group delimiter="、">
+      <choose>
+        <if variable="author"><text macro="ja-editor"/></if>
+      </choose>
+      <!-- 監訳者は、翻訳者の先頭に置き、名に「一郎：監訳」と入力する。
+           監訳者だけの本では「：監訳：訳」となるため、代わりに「その他（Extra）」欄に「Editorial Director: 氏名」と書く -->
+      <names suffix="：監訳" variable="editorial-director"><name delimiter="、" delimiter-precedes-last="always" initialize="false"/></names>
+      <names suffix="：訳" variable="translator"><name delimiter="、" delimiter-precedes-last="always" initialize="false"/></names>
+    </group>
+  </macro>
+  <macro name="ja-source">
+    <group delimiter="、">
+      <text macro="ja-contributors"/>
+      <choose>
+        <if type="thesis"><text variable="genre"/></if>
+      </choose>
+      <text macro="ja-publisher"/>
+      <choose>
+        <if type="article-newspaper">
+          <date variable="issued"><date-part name="year" suffix="年"/><date-part form="numeric" name="month" suffix="月"/><date-part name="day" suffix="日"/></date>
+        </if>
+      </choose>
+      <choose>
+        <if match="any" type="article-journal article-magazine"><text variable="page"/></if>
+        <else-if type="article-newspaper"><text suffix="頁" variable="page"/></else-if>
+      </choose>
+      <choose>
+        <if match="any" type="webpage post post-weblog">
+          <date suffix="閲覧" variable="accessed"><date-part name="year" suffix="年"/><date-part form="numeric" name="month" suffix="月"/><date-part name="day" suffix="日"/></date>
+        </if>
+      </choose>
+    </group>
+  </macro>
+  <!-- 原著情報。「その他（Extra）」欄に Original Title があるときだけ出力 -->
+  <macro name="ja-original">
+    <choose>
+      <if variable="original-title">
+        <group delimiter=". " prefix="［" suffix=".］">
+          <names variable="original-author"><name and="text" initialize="false"/></names>
+          <choose>
+            <if match="any" type="chapter paper-conference article-journal article-magazine"><text variable="original-title"/></if>
+            <else><text font-style="italic" variable="original-title"/></else>
+          </choose>
+          <text variable="original-publisher"/>
+        </group>
+      </if>
+    </choose>
+  </macro>
+  <macro name="ja-bib">
+    <group>
+      <!-- 著者・年・標題の区切りは全角スペース。変えるときはこの delimiter を直す -->
+      <group delimiter="　">
+        <text macro="ja-author"/>
+        <text macro="ja-year-bib"/>
+        <group>
+          <choose>
+            <if match="any" variable="author editor"><text macro="ja-title"/></if>
+          </choose>
+          <text macro="ja-edition"/>
+          <choose>
+            <if match="any" type="article-journal article-magazine article-newspaper">
+              <group delimiter="、"><text macro="ja-container"/><text macro="ja-source"/></group>
+            </if>
+            <else><group><text macro="ja-container"/><text macro="ja-source"/></group></else>
+          </choose>
+        </group>
+      </group>
+      <text value="。"/>
+      <text macro="ja-original"/>
+      <choose>
+        <if variable="DOI"><text prefix="https://doi.org/" variable="DOI"/></if>
+        <!-- 書籍などは、書店や図書館のURLが混入しやすいため出力しない -->
+        <else-if match="any" type="webpage post post-weblog article-journal report thesis"><text variable="URL"/></else-if>
+      </choose>
+    </group>
+  </macro>
+  <!-- 原著年があれば著者名に詰める（全角の［ が余白を含むため）。なければ半角スペースを入れる -->
+  <macro name="ja-cite">
+    <group delimiter=", ">
+      <choose>
+        <if variable="original-date">
+          <group>
+            <names variable="author">
+              <name delimiter="、" delimiter-precedes-last="always" form="short" initialize="false"/>
+              <substitute><names variable="editor"/><text macro="ja-title"/></substitute>
+            </names>
+            <text macro="ja-year-cite"/>
+          </group>
+        </if>
+        <else>
+          <group delimiter=" ">
+            <names variable="author">
+              <name delimiter="、" delimiter-precedes-last="always" form="short" initialize="false"/>
+              <substitute><names variable="editor"/><text macro="ja-title"/></substitute>
+            </names>
+            <text macro="ja-year-cite"/>
+          </group>
+        </else>
+      </choose>
+      <text macro="ja-locator"/>
+    </group>
+  </macro>
+  <!-- ==================== 追加部分ここまで ==================== -->
