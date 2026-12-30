@@ -9,7 +9,7 @@ const read = (name) => readFileSync(new URL(name, import.meta.url), 'utf8');
 // 公開済みのID。リポジトリの改名前の名前を含むが、変えると利用者の文書でスタイルが外れるため固定する。
 const ID_BASE = 'https://github.com/kotobuki/csl-chicago-author-date-ja';
 // 出力が変わる変更をしたら更新する（UTC）。
-const UPDATED = '2026-12-30T00:00:00+00:00';
+const UPDATED = '2026-12-30T06:00:00+00:00';
 
 const LANG_GROUP = `  <!-- 和文（言語欄が ja か jpn）を先、欧文を後にまとめる -->
   <macro name="lang-group">
@@ -113,12 +113,12 @@ function variant({ file, title, jaFirst }) {
 export default () => [
   variant({
     file: 'chicago-author-date-ja-mixed-ja-first',
-    title: 'Chicago 18 著者年方式・和欧混在（和文先）',
+    title: 'Chicago Manual of Style 18th edition（著者年方式、和文先）',
     jaFirst: true,
   }),
   variant({
     file: 'chicago-author-date-ja-mixed-western-first',
-    title: 'Chicago 18 著者年方式・和欧混在（欧文先）',
+    title: 'Chicago Manual of Style 18th edition（著者年方式、欧文先）',
     jaFirst: false,
   }),
 ];

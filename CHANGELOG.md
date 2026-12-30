@@ -2,6 +2,20 @@
 
 バージョン番号は[セマンティックバージョニング](https://semver.org/lang/ja/)に従います。
 
+## 0.1.1 - 2026-12-30
+
+Zoteroのスタイル一覧での表示名を、標準のスタイルにそろえました。出力と入力のルールは変わりません。
+
+| 変更前 | 変更後 |
+|---|---|
+| Chicago 18 著者年方式・和欧混在（和文先） | Chicago Manual of Style 18th edition（著者年方式、和文先） |
+| Chicago 18 著者年方式・和欧混在（欧文先） | Chicago Manual of Style 18th edition（著者年方式、欧文先） |
+| Chicago 18 注・文献目録方式・和欧混在（和文先） | Chicago Manual of Style 18th edition（注・文献目録方式、和文先） |
+| Chicago 18 注・文献目録方式・和欧混在（欧文先） | Chicago Manual of Style 18th edition（注・文献目録方式、欧文先） |
+| APA 7・和欧混在（『認知科学』の様式を参考にした非公式版） | APA Style 7th edition（和欧混在、『認知科学』参考・非公式） |
+
+スタイルのIDは同じなので、すでに使っている文書でスタイルを選び直す必要はありません。更新するには、`.csl` をZoteroに追加し直してください。以前の版は置き換わります。
+
 ## 0.1.0 - 2026-12-30
 
 最初の公開版です。

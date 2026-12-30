@@ -9,7 +9,7 @@ const read = (name) => readFileSync(new URL(name, import.meta.url), 'utf8');
 const FILE = 'apa-ja-mixed';
 const JCSS = 'https://www.jcss.gr.jp/documents/ref-style.html';
 // 出力が変わる変更をしたら更新する（UTC）。
-const UPDATED = '2026-12-30T00:00:00+00:00';
+const UPDATED = '2026-12-30T06:00:00+00:00';
 
 const SUMMARY =
   'Zotero公式の APA Style 7th edition に和文書式を加えた非公式の改変版。和文の書式は、日本認知科学会『認知科学』の文献引用スタイル（2021版）にできるだけ準拠しているが、同学会が作成・承認したものではない。漢字やカナの姓と名の間の半角スペースが自動では入らないなど、制約がある。言語欄で和欧を切り替える（CSL-M の複数レイアウトを使用）。';
@@ -38,7 +38,7 @@ export default () => {
 `);
   xml = setInfo(xml, {
     from: 'apa', id: `${REPO}/${FILE}`, file: FILE, updated: UPDATED, summary: SUMMARY, links: [JCSS],
-    title: 'APA 7・和欧混在（『認知科学』の様式を参考にした非公式版）',
+    title: 'APA Style 7th edition（和欧混在、『認知科学』参考・非公式）',
   });
 
   const start = '  <!-- ==================== 和文書式（追加部分） ==================== -->\n';

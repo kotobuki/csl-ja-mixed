@@ -145,6 +145,16 @@
 2. Zoteroの「設定」→「引用」を開き、スタイル一覧の「＋」からファイルを追加します。
 3. 文書でスタイルを選びます。Googleドキュメントでは、Zoteroメニューの文書設定（Document Preferences）から選びます。
 
+スタイルの一覧では、標準のスタイルの近くに、次の名前で表示されます。
+
+| ファイル | Zoteroでの表示名 |
+|---|---|
+| `chicago-author-date-ja-mixed-ja-first.csl` | Chicago Manual of Style 18th edition（著者年方式、和文先） |
+| `chicago-author-date-ja-mixed-western-first.csl` | Chicago Manual of Style 18th edition（著者年方式、欧文先） |
+| `chicago-notes-bibliography-ja-mixed-ja-first.csl` | Chicago Manual of Style 18th edition（注・文献目録方式、和文先） |
+| `chicago-notes-bibliography-ja-mixed-western-first.csl` | Chicago Manual of Style 18th edition（注・文献目録方式、欧文先） |
+| `apa-ja-mixed.csl` | APA Style 7th edition（和欧混在、『認知科学』参考・非公式） |
+
 有効なCSLではないという趣旨の警告が出ることがあります。標準のCSLにない機能を使っているためで（[使っている非標準の機能](#使っている非標準の機能)）、そのまま導入できます。
 
 更新するときも、同じ手順でファイルを追加します。確認画面は出ずに置き換わります。その後、文書でRefreshを実行してください。

@@ -7,7 +7,7 @@ import { JA, REPO, addJaTerms, setInfo, sharedMacros } from '../shared/shared.mj
 const read = (name) => readFileSync(new URL(name, import.meta.url), 'utf8');
 
 // 出力が変わる変更をしたら更新する（UTC）。
-const UPDATED = '2026-12-30T00:00:00+00:00';
+const UPDATED = '2026-12-30T06:00:00+00:00';
 
 const SUMMARY =
   'Zotero公式の Chicago 18th notes and bibliography に和文書式を加えた非公式の改変版。言語欄で和欧を切り替える（CSL-M の複数レイアウトを使用）。ページ範囲は省略せず、雑誌論文の Section 欄と Genre は出力しない。';
@@ -82,12 +82,12 @@ function variant({ file, title, jaFirst }) {
 export default () => [
   variant({
     file: 'chicago-notes-bibliography-ja-mixed-ja-first',
-    title: 'Chicago 18 注・文献目録方式・和欧混在（和文先）',
+    title: 'Chicago Manual of Style 18th edition（注・文献目録方式、和文先）',
     jaFirst: true,
   }),
   variant({
     file: 'chicago-notes-bibliography-ja-mixed-western-first',
-    title: 'Chicago 18 注・文献目録方式・和欧混在（欧文先）',
+    title: 'Chicago Manual of Style 18th edition（注・文献目録方式、欧文先）',
     jaFirst: false,
   }),
 ];
