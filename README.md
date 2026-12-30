@@ -141,7 +141,7 @@
 
 ## 導入
 
-1. 使いたい `.csl` ファイルをダウンロードします。両方入れても構いません。
+1. [最新のリリース](https://github.com/kotobuki/csl-ja-mixed/releases/latest)から、使いたい `.csl` ファイルをダウンロードします。すべてのスタイルとこのREADMEをまとめた `csl-ja-mixed-(バージョン).zip` もあります。複数のスタイルを入れても構いません。
 2. Zoteroの「設定」→「引用」を開き、スタイル一覧の「＋」からファイルを追加します。
 3. 文書でスタイルを選びます。Googleドキュメントでは、Zoteroメニューの文書設定（Document Preferences）から選びます。
 
