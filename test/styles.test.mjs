@@ -40,6 +40,20 @@ for (const { file, xml } of built) {
     }
   });
 
+  test(`${file}: 姓と名の区切りが以前の書き方でも、同じ出力になる`, () => {
+    // 「||」に統一する前（0.1系）の書き方。入力済みのデータを直さなくても使えるようにする。
+    const old = allItems.map((item) => item.note ? {
+      ...item,
+      note: item.note
+        .replace(/^name-kana: .*$/gm, (line) => line.replaceAll(' || ', item.language === 'jpn' ? '，' : ' '))
+        .replace(/^name-(latin|apa): .*$/gm, (line) => line.replaceAll(' || ', ', ')),
+    } : item);
+    assert.notDeepEqual(old, allItems);
+    for (const { name, CSL } of loaded) {
+      assert.deepEqual(render(CSL, xml, old, allCitations), json(expectedPath), name);
+    }
+  });
+
   test(`${file}: 題名の引用符を、入力どおりに出力する`, () => {
     const title = '架空の“庭”と‘花’と「実」と『種』';
     const item = { id: '1', type: 'book', language: 'ja', title, author: [{ family: '青木', given: '花子' }], note: 'name-latin: Aoki' };
@@ -54,20 +68,23 @@ for (const { file, xml } of built) {
   if (file.startsWith('apa-')) continue;
 
   test(`${file}: 和文が五十音順に並ぶ`, () => {
-    // 長音は直前の母音として扱う（ベイトソン → ベーコン）。カナの著者名は読みなし。
+    // 長音は直前の母音として扱う（ベイトソン → ベーコン）。カナの著者は言語を jpn とする。
     const names = [
-      ['青木', 'あおき'], ['伊藤', 'いとう'], ['ウィルソン'], ['上野', 'うえの'], ['ヴェルナー'], ['江藤', 'えとう'],
+      ['青木', 'あおき'], ['アルバ'], ['アルバート'], ['アルバト'], ['伊藤', 'いとう'], ['ウィルソン'], ['上野', 'うえの'], ['ヴェルナー'], ['江藤', 'えとう'],
       ['カーソン'], ['柄谷', 'からたに'], ['ガルシア'], ['後藤', 'ごとう'], ['小林', 'こばやし'],
       ['バーク'], ['パース'], ['バウマン'], ['原', 'はら'], ['原田', 'はらだ'], ['ベイトソン'], ['ベーコン'], ['渡辺', 'わたなべ'],
     ];
     const list = names.map(([family, reading], i) => ({
       id: String(i), type: 'book', language: 'ja', title: '題名', issued: { 'date-parts': [[2000]] },
-      author: [{ family, given: reading ? '某' : '，某' }],
-      // 読みは name-kana と、従来の Annote のどちらでもよい。混ざっていても正しく並ぶこと。
-      ...(reading && { note: `${i % 2 ? 'name-kana' : 'Annote'}: ${reading}` }),
-      // カナの著者は、言語を jpn にして name-kana に書く方法と、名の欄に「，某」と入れる方法のどちらでもよい。
-      ...(!reading && i % 2 && {
-        language: 'jpn', author: [{ family, given: '某' }], note: `name-kana: ${family}，某`,
+      author: [{ family, given: '某' }],
+      // 読みは name-kana と、従来の Annote のどちらでもよい。区切りも含め、混ざっていても正しく並ぶこと。
+      ...(reading && { note: [`name-kana: ${reading} || ぼう`, `name-kana: ${reading} ぼう`, `Annote: ${reading} ぼう`][i % 3] }),
+      ...(!reading && {
+        language: 'jpn', author: [{ family, given: 'ボウ' }], note: `name-kana: ${family} || ボウ`,
+      }),
+      // 言語を ja にし、名の欄に「，某」と入れる方法（漢字の著者との共著で使う）が混ざってもよい。
+      ...(['カーソン', 'ガルシア', 'バーク', 'ベイトソン'].includes(family) && {
+        language: 'ja', author: [{ family, given: '，某' }], note: undefined,
       }),
     }));
     for (const { name, CSL } of loaded) {

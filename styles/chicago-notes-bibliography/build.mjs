@@ -7,7 +7,7 @@ import { JA, REPO, addJaTerms, setInfo, sharedMacros } from '../shared/shared.mj
 const read = (name) => readFileSync(new URL(name, import.meta.url), 'utf8');
 
 // 出力が変わる変更をしたら更新する（UTC）。
-const UPDATED = '2026-12-30T06:00:00+00:00';
+const UPDATED = '2026-12-31T00:00:00+00:00';
 
 const SUMMARY =
   'Zotero公式の Chicago 18th notes and bibliography に和文書式を加えた非公式の改変版。言語欄で和欧を切り替える（CSL-M の複数レイアウトを使用）。ページ範囲は省略せず、雑誌論文の Section 欄と Genre は出力しない。';

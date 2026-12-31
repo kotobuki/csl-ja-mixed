@@ -34,4 +34,12 @@ export default {
     const { citations } = render(engine, own(built), items, [[{ id: 'a' }], [{ id: 'b' }]]);
     assert.deepEqual(citations, ['(榎木・小田・清水他, 2020)', '(榎木・小田・松井他, 2020)']);
   },
+  'name-apa の姓と名を、言語に応じてつなぐ': ({ built, engine, render }) => {
+    const { xml } = built.find(({ file }) => file === 'apa-ja-mixed.csl');
+    const author = [{ family: '山田', given: '太郎' }, { family: '佐藤', given: '花子' }];
+    const output = (language, value) => render(engine, xml, [{ id: '1', type: 'book', language, title: '題名', author, note: `name-apa: ${value}` }]).bibliography[0];
+    assert.ok(output('jpn', 'ロッシ || A.・ベルナ || L.').startsWith('ロッシ, A.・ベルナ, L. '));
+    assert.ok(output('ja', '山田 || 太郎・佐藤 || 花子').startsWith('山田 太郎・佐藤 花子 '));
+    assert.ok(output('ja', '山田 太郎・アルバ, M.').startsWith('山田 太郎・アルバ, M. '));
+  },
 };

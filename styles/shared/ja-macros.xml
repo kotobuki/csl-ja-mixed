@@ -23,13 +23,14 @@
       </choose>
     </group>
   </macro>
-  <!-- カナの著者（言語欄が jpn）は、「その他（Extra）」欄の「name-kana: アルバ，マリア」をそのまま出力する。
-       引用エンジンが、カナの姓と名を区切りなしでつなぐため。従来の、名の欄に「，マリア」と入れる方法（言語欄は ja）も使える -->
+  <!-- カナの著者（言語欄が jpn）は、「その他（Extra）」欄の「name-kana: アルバ || マリア」から「アルバ，マリア」と出力する。
+       引用エンジンが、カナの姓と名を区切りなしでつなぐため。names で受けると、値が「|」で分けられ、delimiter でつながる
+       （団体名の階層を分ける機能の転用）。以前の「アルバ，マリア」は、分けられずにそのまま出る。従来の、名の欄に「，マリア」と入れる方法（言語欄は ja）も使える -->
   <macro name="ja-author">
     <choose>
-      <if locale="jpn" match="all" variable="name-kana author"><text variable="name-kana"/></if>
+      <if locale="jpn" match="all" variable="name-kana author"><names variable="name-kana"><name delimiter="，" delimiter-precedes-last="always" et-al-min="100" et-al-use-first="99"/></names></if>
       <else-if locale="jpn" match="all" variable="name-kana editor">
-        <group><text variable="name-kana"/><text macro="ja-editor-role"/></group>
+        <group><names variable="name-kana"><name delimiter="，" delimiter-precedes-last="always" et-al-min="100" et-al-use-first="99"/></names><text macro="ja-editor-role"/></group>
       </else-if>
       <else>
         <names variable="author">
