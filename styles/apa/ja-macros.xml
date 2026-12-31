@@ -46,6 +46,7 @@
   <!-- 監訳者は「その他」欄の Editorial Director から取る -->
   <macro name="ja-apa-translators">
     <group>
+      <text suffix="（監修）" variable="supervisor"/>
       <names suffix="（監訳）" variable="editorial-director"><name delimiter="・" delimiter-precedes-last="never" initialize="false"/></names>
       <names suffix="（訳）" variable="translator"><name delimiter="・" delimiter-precedes-last="never" initialize="false"/></names>
     </group>

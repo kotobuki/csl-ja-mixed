@@ -1,5 +1,6 @@
 {
   "order": [
+    "監修",
     "訳書・叢書",
     "欧文の訳書",
     "監訳者だけ",
@@ -33,6 +34,7 @@
     "読みなし"
   ],
   "bibliography": [
+    "Alba, M. *Libro supervisionato*.（アルバ, M.　木村次郎（監修）山田太郎・佐藤花子・田中一郎（訳）(2011). 監修者のいる訳書　架空書店）",
     "Alba, M. (2018). *Il giardino immaginario*. Editore Esempio.（アルバ, M.　山田太郎・佐藤花子（訳）(2021). 架空の庭　架空文庫5　架空書店）",
     "Alba, M. (2020). *The Imaginary Garden* (J. Doe, Trans.). Example Press. (Original work published 2018)",
     "アルバ，マリア　鈴木一郎（監訳）(2010). 監訳者だけの本　架空書店",
@@ -96,6 +98,7 @@
     "(Moretti, 2001 山田訳 2011, p. 12)",
     "(Berna, 2015 鈴木一郎監訳・山田訳 2022)",
     "(小林, 2015; 鈴木四郎, 2023; 山田, 2024)",
-    "(石井, 2024)"
+    "(石井, 2024)",
+    "(Alba 山田他訳 2011)"
   ]
 }

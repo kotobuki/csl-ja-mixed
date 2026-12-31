@@ -48,6 +48,7 @@
       </choose>
       <!-- 監訳者は、翻訳者の先頭に置き、名に「一郎：監訳」と入力する。
            監訳者だけの本では「：監訳：訳」となるため、代わりに「その他（Extra）」欄に「Editorial Director: 氏名」と書く -->
+      <text suffix="：監修" variable="supervisor"/>
       <names suffix="：監訳" variable="editorial-director"><name delimiter="、" delimiter-precedes-last="always" initialize="false"/></names>
       <names suffix="：訳" variable="translator"><name delimiter="、" delimiter-precedes-last="always" initialize="false"/></names>
     </group>

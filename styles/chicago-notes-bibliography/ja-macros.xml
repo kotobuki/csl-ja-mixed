@@ -14,12 +14,14 @@
        監訳者は、翻訳者の先頭に置き、名に「一郎：監訳」と入力する。監訳者だけの本では Editorial Director を使う -->
   <macro name="ja-translators-note">
     <group delimiter="、">
+      <text suffix="：監修" variable="supervisor"/>
       <names suffix="：監訳" variable="editorial-director"><name delimiter="、" delimiter-precedes-last="always" initialize="false"/></names>
       <names suffix="：訳" variable="translator"><name delimiter="、" delimiter-precedes-last="always" initialize="false"/></names>
     </group>
   </macro>
   <macro name="ja-translators-bib">
     <group delimiter="、">
+      <text suffix="：監修" variable="supervisor"/>
       <names suffix="：監訳" variable="editorial-director"><name delimiter="、" delimiter-precedes-last="always" initialize="false"/></names>
       <names suffix="：翻訳" variable="translator"><name delimiter="、" delimiter-precedes-last="always" initialize="false"/></names>
     </group>

@@ -9,7 +9,7 @@ const read = (name) => readFileSync(new URL(name, import.meta.url), 'utf8');
 // 公開済みのID。リポジトリの改名前の名前を含むが、変えると利用者の文書でスタイルが外れるため固定する。
 const ID_BASE = 'https://github.com/kotobuki/csl-chicago-author-date-ja';
 // 出力が変わる変更をしたら更新する（UTC）。
-const UPDATED = '2026-12-31T00:00:00+00:00';
+const UPDATED = '2026-12-31T09:00:00+00:00';
 
 const LANG_GROUP = `  <!-- 和文（言語欄が ja か jpn）を先、欧文を後にまとめる -->
   <macro name="lang-group">

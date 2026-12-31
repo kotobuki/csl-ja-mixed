@@ -34,7 +34,7 @@
     <category field="sociology"/>
     <category field="theology"/>
     <summary>Zotero公式の Chicago 18th notes and bibliography に和文書式を加えた非公式の改変版。言語欄で和欧を切り替える（CSL-M の複数レイアウトを使用）。ページ範囲は省略せず、雑誌論文の Section 欄と Genre は出力しない。</summary>
-    <updated>2026-12-31T00:00:00+00:00</updated>
+    <updated>2026-12-31T09:00:00+00:00</updated>
     <rights license="http://creativecommons.org/licenses/by-sa/3.0/">This work is licensed under a Creative Commons Attribution-ShareAlike 3.0 License</rights>
   </info>
   <locale xml:lang="ja">
@@ -6068,12 +6068,14 @@
        監訳者は、翻訳者の先頭に置き、名に「一郎：監訳」と入力する。監訳者だけの本では Editorial Director を使う -->
   <macro name="ja-translators-note">
     <group delimiter="、">
+      <text suffix="：監修" variable="supervisor"/>
       <names suffix="：監訳" variable="editorial-director"><name delimiter="、" delimiter-precedes-last="always" initialize="false"/></names>
       <names suffix="：訳" variable="translator"><name delimiter="、" delimiter-precedes-last="always" initialize="false"/></names>
     </group>
   </macro>
   <macro name="ja-translators-bib">
     <group delimiter="、">
+      <text suffix="：監修" variable="supervisor"/>
       <names suffix="：監訳" variable="editorial-director"><name delimiter="、" delimiter-precedes-last="always" initialize="false"/></names>
       <names suffix="：翻訳" variable="translator"><name delimiter="、" delimiter-precedes-last="always" initialize="false"/></names>
     </group>

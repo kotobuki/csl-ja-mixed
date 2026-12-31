@@ -1,6 +1,6 @@
 {
   "name": "csl-ja-mixed",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "description": "和文文献と欧文文献が混在する文献目録のための、Zotero用CSLスタイル集",
   "license": "CC-BY-SA-3.0",
