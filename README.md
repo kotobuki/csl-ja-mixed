@@ -1,5 +1,7 @@
 # 和欧混在スタイル集（Zotero用CSL）
 
+[English summary](#english-summary)
+
 和文文献と欧文文献が混在する文献目録を、Zoteroで自動的に作るための引用スタイルです。欧文は公式スタイルの書式で、和文は日本語の約物に合わせた書式で出力します。Zoteroに入力したデータはそのままで、次の3つの方式を切り替えられます。
 
 | 方式 | 和文の書式 | ファイル |
@@ -473,3 +475,94 @@ npm test        # 出力を検証
 改変：Shigeru Kobayashi
 
 スタイルの作成と検証、およびこのREADMEの執筆には、AnthropicのClaudeを使用しました。
+
+## English summary
+
+The full documentation above is in Japanese. This section covers what you need to try the styles.
+
+These are **unofficial** Zotero styles for documents that cite both Japanese and Western-language works. Each item is formatted according to its Language field: Japanese items get Japanese punctuation and terms, and the others follow the official style with [a few differences](#differences-from-the-official-styles). All works, people and publishers in this README are fictitious.
+
+### Styles
+
+| Style | File | Order of the bibliography |
+|---|---|---|
+| Chicago 18, author-date | [`chicago-author-date-ja-mixed-ja-first.csl`](chicago-author-date-ja-mixed-ja-first.csl) | Japanese first |
+| | [`chicago-author-date-ja-mixed-western-first.csl`](chicago-author-date-ja-mixed-western-first.csl) | Western languages first |
+| Chicago 18, notes and bibliography | [`chicago-notes-bibliography-ja-mixed-ja-first.csl`](chicago-notes-bibliography-ja-mixed-ja-first.csl) | Japanese first |
+| | [`chicago-notes-bibliography-ja-mixed-western-first.csl`](chicago-notes-bibliography-ja-mixed-western-first.csl) | Western languages first |
+| APA 7 | [`apa-ja-mixed.csl`](apa-ja-mixed.csl) | One alphabetical list |
+
+The Japanese formatting in the Chicago styles is one proposal for adapting Chicago to Japanese. In the APA style, it follows the [reference style of *Cognitive Studies* (認知科学, 2021 edition)](https://www.jcss.gr.jp/documents/ref-style.html) as closely as possible.
+
+Example (Chicago author-date, Japanese first):
+
+> 青木花子　2020　「架空の論文」『架空雑誌』第12巻第3号、1–20。https://doi.org/10.0000/example
+>
+> アルバ，マリア　（2018）2021　『架空の庭』山田太郎、佐藤花子：訳、架空書店《架空文庫5》。［Maria Alba. *Il giardino immaginario*. Editore Esempio.］
+>
+> Doe, Jane. 2023. *An Imaginary Book*. 4th ed. Example Series. Example Press.
+
+### Installation
+
+1. Download the `.csl` files you want from the [latest release](https://github.com/kotobuki/csl-ja-mixed/releases/latest).
+2. In Zotero, open Settings → Cite and add each file with the “+” button.
+3. Choose the style in your document's Zotero preferences.
+
+Zotero may warn that a style is not valid CSL. This is expected, because the styles use [extensions to standard CSL](#limitations). You can install them anyway.
+
+### Entering data in Zotero
+
+| Field | Author's name in kanji | Author's name in katakana (such as translated works) | Western-language items |
+|---|---|---|---|
+| Language | `ja` | `jpn` | `en`, `de`, `fr`, etc. |
+| Last name | `青木` | `アルバ` | `Doe` |
+| First name | `花子` | `マリア` | `Jane` |
+| Extra | `name-kana: あおき \|\| はなこ` | `name-kana: アルバ \|\| マリア` | (nothing needed) |
+
+- Enter the language codes in lowercase. If the field is empty or contains something like `Japanese`, the item gets the Western format.
+- `name-kana` gives the reading used to sort Japanese names. For katakana names, it is also printed as the author's name in the bibliography.
+- Put these lines at the very top of Extra, spelled exactly as shown. Lines that come after an ordinary note are not read.
+- Separate family and given names with `||`. For several authors, write them all on one line: `name-kana: かとう || いちろう、さとう || じろう`.
+
+Other lines you can add to Extra:
+
+| Line | Needed for | Example |
+|---|---|---|
+| `name-full` | Notes style: authors in katakana | `name-full: マリア・アルバ` |
+| `name-latin` | APA: sorting Japanese items other than translations | `name-latin: Aoki \|\| Hanako` |
+| `name-apa` | APA: authors in katakana | `name-apa: アルバ \|\| M.` |
+| `Original Author`, `Original Title`, `Original Date`, `Original Publisher` | Translated works, to cite the original | `Original Author: Alba \|\| Maria` |
+
+A complete example for a translated book:
+
+```
+name-kana: アルバ || マリア
+name-full: マリア・アルバ
+name-apa: アルバ || M.
+Original Author: Alba || Maria
+Original Title: Il giardino immaginario
+Original Date: 2018
+Original Publisher: Editore Esempio
+```
+
+The [Japanese section on data entry](#入力のルール) also covers translated articles, supervising translators, general supervisors (監修), book series and other cases. The companion tool [zotero-ja-check](https://github.com/kotobuki/zotero-ja-check) (in Japanese) can find and fix missing data.
+
+### Differences from the official styles
+
+These affect Western-language items too. The APA style has none.
+
+- Both Chicago styles print page ranges in full (`716–732`, not `716–32`), and omit the Section field and genre of journal articles.
+- The author-date styles put all in-text citations in full-width parentheses （ ）.
+
+### Limitations
+
+- The styles depend on features outside standard CSL, mostly from CSL-M, that Zotero's citation processor, citeproc-js, supports. Zotero does not officially support them, and a future update could break the styles. They have not been tested with software that supports only standard CSL, such as pandoc.
+- All three formats have been checked in Google Docs, but the Western-first versions have not. Word and LibreOffice are untested.
+- In the APA style, the space that *Cognitive Studies* requires between family and given names (山田 太郎) is not added automatically.
+- Chinese and Korean items have no format of their own and are treated as Western-language items.
+
+### Feedback and license
+
+Comments and bug reports are welcome in [Issues](https://github.com/kotobuki/csl-ja-mixed/issues), in English or Japanese.
+
+The styles are adapted from the CSL project's Chicago styles by Andrew Dunning, and its APA style by Brenton M. Wiernik and Andrew Dunning, with contributions by Jay Pfaffman. The contents of this repository are licensed under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Adapted by Shigeru Kobayashi. Anthropic's Claude was used to create and test the styles and to write this README.
