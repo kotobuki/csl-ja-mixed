@@ -14,6 +14,17 @@
 
 このREADMEに出てくる文献、人名、出版社名は、すべて架空のものです。
 
+## 関連ツール
+
+このスタイル集を中心に、次の4つを公開しています。**最初に試すなら、このスタイル集だけで十分です。** ほかの3つは、必要に応じて組み合わせてください。
+
+| こういう方は | ツール | 役割 |
+|---|---|---|
+| Zoteroで、和文と欧文が混在する文献目録を作りたい | **csl-ja-mixed**（このリポジトリ） | 引用スタイル集 |
+| Zoteroの和文文献に、言語や読みなどの不足がないか確かめたい | [zotero-ja-check](https://github.com/kotobuki/zotero-ja-check) | 不足を点検し、確認した修正案だけをZoteroに書き込むツール |
+| Marpのスライドに、引用と参考文献を入れたい | [marp-csl-citations](https://github.com/kotobuki/marp-csl-citations) | VS Codeの機能拡張 |
+| PandocやQuartoで、このスタイル集を使いたい | [pandoc-csl-m](https://github.com/kotobuki/pandoc-csl-m) | PandocとQuarto用のフィルター（試験版） |
+
 ## できること
 
 - Zoteroの「言語（Language）」欄に応じて、和文と欧文の書式を文献ごとに切り替える
@@ -384,7 +395,7 @@ supervisor: 木村次郎
 
 ### 将来の互換性
 
-このスタイルは、CSLの標準にない機能に依存しています。Zoteroの公式サポートの対象ではないため、更新によって動かなくなる可能性があります。pandocなど、標準のCSLだけに対応するソフトでの動作は確認していません。
+このスタイルは、CSLの標準にない機能に依存しています。Zoteroの公式サポートの対象ではないため、更新によって動かなくなる可能性があります。Pandocなど、標準のCSLだけに対応するソフトでは、そのままでは使えないことがあります。PandocとQuartoでは、[pandoc-csl-m](https://github.com/kotobuki/pandoc-csl-m)（試験版）を組み合わせると使えます。
 
 ## 検討中の事項
 
@@ -545,7 +556,15 @@ Original Date: 2018
 Original Publisher: Editore Esempio
 ```
 
-The [Japanese section on data entry](#入力のルール) also covers translated articles, supervising translators, general supervisors (監修), book series and other cases. The companion tool [zotero-ja-check](https://github.com/kotobuki/zotero-ja-check) (in Japanese) can find and fix missing data.
+The [Japanese section on data entry](#入力のルール) also covers translated articles, supervising translators, general supervisors (監修), book series and other cases.
+
+### Companion tools
+
+All three are optional, and their documentation is in Japanese.
+
+- [zotero-ja-check](https://github.com/kotobuki/zotero-ja-check) finds missing data in Japanese items and writes the fixes you approve to Zotero.
+- [marp-csl-citations](https://github.com/kotobuki/marp-csl-citations) is a VS Code extension for citations and reference slides in Marp.
+- [pandoc-csl-m](https://github.com/kotobuki/pandoc-csl-m) is an experimental filter for using these styles with Pandoc and Quarto.
 
 ### Differences from the official styles
 
@@ -556,7 +575,7 @@ These affect Western-language items too. The APA style has none.
 
 ### Limitations
 
-- The styles depend on features outside standard CSL, mostly from CSL-M, that Zotero's citation processor, citeproc-js, supports. Zotero does not officially support them, and a future update could break the styles. They have not been tested with software that supports only standard CSL, such as pandoc.
+- The styles depend on features outside standard CSL, mostly from CSL-M, that Zotero's citation processor, citeproc-js, supports. Zotero does not officially support them, and a future update could break the styles. Software that supports only standard CSL, such as Pandoc, may not be able to use them as they are. For Pandoc and Quarto, use [pandoc-csl-m](https://github.com/kotobuki/pandoc-csl-m) (experimental).
 - All three formats have been checked in Google Docs, but the Western-first versions have not. Word and LibreOffice are untested.
 - In the APA style, the space that *Cognitive Studies* requires between family and given names (山田 太郎) is not added automatically.
 - Chinese and Korean items have no format of their own and are treated as Western-language items.
