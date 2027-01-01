@@ -399,7 +399,7 @@ supervisor: 木村次郎
 
 ## 検討中の事項
 
-方針を決めきれておらず、今後変える可能性があるものです。ご意見はIssueでお寄せください。
+方針を決めきれておらず、今後変える可能性があるものです。ご意見は[Discussions](https://github.com/kotobuki/csl-ja-mixed/discussions)でお寄せください。
 
 - **著者年方式での、ウェブページの閲覧日の前の読点:** 現在は `『架空サイト』2026年12月28日閲覧` です。日付が公開日のようにも読める一方、`『架空サイト』、2026年12月28日閲覧` とすると日本語として煩雑に見えるため、読点なしとしています。
 - **著者年方式での、著者・年・題名の区切り:** 現在は全角スペースです。Chicagoのピリオド区切りに代わる暫定的な方法です。
@@ -452,6 +452,11 @@ supervisor: 木村次郎
 3. コピーでUnlink Citationsを実行してから、手直しします。
 
 Unlink Citationsを実行すると、引用と目録は自動更新されなくなります。元の文書は残しておいてください。
+
+## ご意見と不具合の報告
+
+- **ご意見、ご質問、「自分の投稿先ではこう書く」といった情報:** [Discussions](https://github.com/kotobuki/csl-ja-mixed/discussions)にお寄せください。[関連ツール](#関連ツール)についてのものも、ここで受け付けています。
+- **不具合:** このスタイル集については[Issues](https://github.com/kotobuki/csl-ja-mixed/issues)に、スタイル名、Zoteroへの入力内容、実際の出力、期待する出力を添えてお知らせください。関連ツールについては、それぞれのリポジトリのIssuesにお願いします。
 
 ## 開発
 
@@ -582,6 +587,6 @@ These affect Western-language items too. The APA style has none.
 
 ### Feedback and license
 
-Comments and bug reports are welcome in [Issues](https://github.com/kotobuki/csl-ja-mixed/issues), in English or Japanese.
+Comments and questions are welcome in [Discussions](https://github.com/kotobuki/csl-ja-mixed/discussions), and bug reports in [Issues](https://github.com/kotobuki/csl-ja-mixed/issues), in English or Japanese.
 
 The styles are adapted from the CSL project's Chicago styles by Andrew Dunning, and its APA style by Brenton M. Wiernik and Andrew Dunning, with contributions by Jay Pfaffman. The contents of this repository are licensed under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Adapted by Shigeru Kobayashi. Anthropic's Claude was used to create and test the styles and to write this README.
