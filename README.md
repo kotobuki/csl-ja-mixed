@@ -399,7 +399,7 @@ supervisor: 木村次郎
 
 ## 検討中の事項
 
-方針を決めきれておらず、今後変える可能性があるものです。ご意見は[Discussions](https://github.com/kotobuki/csl-ja-mixed/discussions)でお寄せください。
+方針を決めきれておらず、今後変える可能性があるものです。ご意見は[Discussions](https://github.com/kotobuki/csl-ja-mixed/discussions)でお寄せください。[著者年方式](https://github.com/kotobuki/csl-ja-mixed/discussions/2)と[注・文献目録方式](https://github.com/kotobuki/csl-ja-mixed/discussions/3)は、今の出力例を示した投稿で意見を募っています。
 
 - **著者年方式での、ウェブページの閲覧日の前の読点:** 現在は `『架空サイト』2026年12月28日閲覧` です。日付が公開日のようにも読める一方、`『架空サイト』、2026年12月28日閲覧` とすると日本語として煩雑に見えるため、読点なしとしています。
 - **著者年方式での、著者・年・題名の区切り:** 現在は全角スペースです。Chicagoのピリオド区切りに代わる暫定的な方法です。
